@@ -9,6 +9,7 @@ entity counter is
   port (
     clk   : in  std_logic;
     rst_n : in  std_logic;
+    en    : in  std_logic;
     count : out std_logic_vector(WIDTH - 1 downto 0)
   );
 end entity counter;
@@ -21,7 +22,9 @@ begin
     if rst_n = '0' then
       cnt <= (others => '0');
     elsif rising_edge(clk) then
-      cnt <= cnt + 1;
+      if en = '1' then
+        cnt <= cnt + 1;
+      end if;
     end if;
   end process;
 

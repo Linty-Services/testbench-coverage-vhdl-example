@@ -11,6 +11,7 @@ architecture sim of counter_tb is
 
   signal clk   : std_logic := '0';
   signal rst_n : std_logic := '0';
+  signal en    : std_logic := '1';
   signal count : std_logic_vector(WIDTH - 1 downto 0);
   signal stop  : boolean := false;
 begin
@@ -23,6 +24,7 @@ begin
     port map (
       clk   => clk,
       rst_n => rst_n,
+      en    => en,
       count => count
     );
 
