@@ -1,0 +1,2 @@
+verific -vhdl ./adder.vhd
+verific -vhdl ./counter.vhd
